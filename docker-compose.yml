@@ -12,7 +12,7 @@ services:
       sh -c "python manage.py runserver 0.0.0.0:8000"
     environment:
       - DB_HOST=db
-      - DB_DB=django-ecommerce-db
+      - DB_NAME=django-ecommerce-db
       - DB_USER=django-ecommerce-user
       - DB_PASSWORD=password
     depends_on:
