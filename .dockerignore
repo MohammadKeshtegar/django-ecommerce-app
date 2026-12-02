@@ -1,15 +1,19 @@
-# Git
 .git
 .gitignore
-
-# Docker
 .docker
+.vscode
+.idea
+*.md
+docker-compose*.yml
+Dockerfile
+.dockerignore
 
-# Python
-app/__pycache__
-app/*/__pycache__
-app/*/*/__pycache__
-app/*/*/*/__pycache__
-.env
+**/__pycache__
+**/*.pyc
+**/.env
+.env.*
+!.env.example
 .venv/
 venv/
+.pytest_cache
+.ruff_cache

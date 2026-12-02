@@ -1,0 +1,6 @@
+[tool.ruff]
+line-length = 100
+extend-exclude = ["*/migrations/*", "staticfiles", "media"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]   # I = import sorting (replaces isort)
