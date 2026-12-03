@@ -9,23 +9,33 @@ services:
     volumes:
       - "./app:/app"
     command: >
-      sh -c "python manage.py runserver 0.0.0.0:8000"
+      sh -c "python manage.py wait_for_db &&
+             python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
     environment:
       - DB_HOST=db
       - DB_NAME=django-ecommerce-db
       - DB_USER=django-ecommerce-user
-      - DB_PASSWORD=password
+      - DB_PASSWORD=django-ecommerce
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+        restart: true
 
   db:
-    image: postgres:18.7-alpine
+    image: postgres:18.7
     volumes:
       - django-ecommerce-app-data:/var/lib/postgresql
     environment:
       - POSTGRES_DB=django-ecommerce-db
       - POSTGRES_USER=django-ecommerce-user
-      - POSTGRES_PASSWORD=password
+      - POSTGRES_PASSWORD=django-ecommerce
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
 
 volumes:
   django-ecommerce-app-data:
